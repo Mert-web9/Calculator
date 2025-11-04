@@ -1,0 +1,76 @@
+namespace List
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            const double rate = 1.95583; 
+            List<string> history = new List<string>(); 
+            string choice;
+
+            do
+            {
+                Console.Clear();
+                Console.WriteLine("КАЛКУЛАТОР: ЛЕВ ⇄ ЕВРО");
+                Console.WriteLine("---------------------------");
+                Console.WriteLine("1. Преобразувай левове в евро");
+                Console.WriteLine("2. Преобразувай евро в левове");
+                Console.WriteLine("3. Покажи история на конверсиите");
+                Console.WriteLine("4. Изход");
+                Console.WriteLine("---------------------------");
+                Console.Write("Избери опция (1-4): ");
+                choice = Console.ReadLine();
+
+                switch (choice)
+                {
+                    case "1":
+                        Console.Write("\nВъведи сума в лева: ");
+                        if (double.TryParse(Console.ReadLine(), out double lv))
+                        {
+                            double euro = lv / rate;
+                            string result = $"{lv:F2} лв = {euro:F2}  (курс: {rate})";
+                            Console.WriteLine(result);
+                            history.Add(result);
+                        }
+                        else Console.WriteLine("Невалидна сума!");
+                        break;
+
+                    case "2":
+                        Console.Write("\nВъведи сума в евро: ");
+                        if (double.TryParse(Console.ReadLine(), out double eur))
+                        {
+                            double lev = eur * rate;
+                            string result = $"{eur:F2} € = {lev:F2} лв (курс: {rate})";
+                            Console.WriteLine(result);
+                            history.Add(result);
+                        }
+                        else Console.WriteLine("Невалидна сума!");
+                        break;
+
+                    case "3":
+                        Console.WriteLine("\nИстория на конверсиите:");
+                        if (history.Count == 0)
+                            Console.WriteLine("Няма извършени операции.");
+                        else
+                        {
+                            foreach (var record in history)
+                                Console.WriteLine(record);
+                        }
+                        break;
+
+                    case "4":
+                        Console.WriteLine("Изход от програмата...");
+                        break;
+
+                    default:
+                        Console.WriteLine("Невалиден избор!");
+                        break;
+                }
+
+                Console.WriteLine("\nНатисни Enter за продължение...");
+                Console.ReadLine();
+
+            } while (choice != "4");
+        }
+    }
+}
